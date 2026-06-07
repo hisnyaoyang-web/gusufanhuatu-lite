@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>姑苏繁华图 — 数字人文活化展（丐版）</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;600&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ 加载遮罩 ═══ -->
+  <div id="loading-screen">
+    <div class="loading-spinner"></div>
+  </div>
+
+
+
+  <!-- ═══ 场景标签 ═══ -->
+  <div class="scene-label" id="sceneLabel">
+    <span id="sceneLabelText"></span>
+    <span class="tag" id="sceneLabelTag"></span>
+  </div>
+
+  <!-- ═══ 叙事卡片（左侧古籍竖排） ═══ -->
+  <div id="narrative-card">
+    <div class="narrative-scene-name">
+      <span class="scene-bracket">【</span>
+      <span id="narrativeSceneName"></span>
+      <span class="scene-bracket">】</span>
+    </div>
+    <div class="narrative-divider"></div>
+    <div class="narrative-text" id="narrativeText"></div>
+  </div>
+
+  <!-- ═══ 主滚动区域 ═══ -->
+  <div id="scroll-wrapper">
+    <section id="painting-section">
+      <div class="painting-container" id="paintingContainer">
+        <div id="zoom-wrapper">
+          <!-- 10 tiles，原始顺序 -->
+          <img src="assets/images/tiles/10OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/09OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/08OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/07OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/06OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/05OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/04OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/03OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/02OK.jpg" alt="" draggable="false">
+          <img src="assets/images/tiles/01OK.jpg" alt="" draggable="false">
+          <!-- 热点容器（随画面滚动） -->
+          <div id="hotspotsContainer"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ═══ 底部导航栏 ═══ -->
+  <nav id="bottom-nav">
+    <!-- 进度条 -->
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+      <div class="scene-markers" id="sceneMarkers"></div>
+    </div>
+
+
+  </nav>
+
+  <!-- ═══ 详情弹窗 ═══ -->
+  <div id="detail-modal">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <span class="modal-tag" id="modalTag"></span>
+
+      <div class="modal-narrative" id="modalNarrative">
+        <div id="modalNarrativeText"></div>
+      </div>
+
+      <!-- 相关行业 -->
+      <div class="modal-section" id="modalCommerce"></div>
+
+      <!-- 文化场景 -->
+      <div class="modal-section" id="modalCultural"></div>
+
+      <div class="modal-stats" id="modalStats"></div>
+
+      <button class="modal-jump" id="modalJump">跳转到此场景</button>
+    </div>
+  </div>
+
+  <!-- ═══ 放大叠加层（相框） ═══ -->
+  <div id="zoom-overlay">
+    <div class="zoom-overlay-backdrop" id="zoomOverlayBackdrop"></div>
+    <div class="zoom-overlay-frame">
+      <button class="zoom-overlay-close" id="zoomOverlayClose">&times;</button>
+      <div class="zoom-overlay-content" id="zoomOverlayContent"></div>
+      <div class="zoom-overlay-scene-name" id="zoomOverlaySceneName"></div>
+      <div class="zoom-overlay-story" id="zoomOverlayStory"></div>
+    </div>
+  </div>
+
+  <!-- ═══ Scripts ═══ -->
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Data & Logic -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+  <!-- ═══ 背景音乐 ═══ -->
+  <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+  <button id="bgm-toggle" title="背景音乐">
+    <svg id="bgm-icon-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    <svg id="bgm-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+  </button>
+
+</body>
+</html>
